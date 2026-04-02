@@ -1,0 +1,18 @@
+<div ng-controller="People.DetailsController">
+    <div class="panel panel-success panel-grid">
+        <div class="panel-heading">
+            <div class="panel-title">
+                <span translate>people.comp.details.title</span>
+                <div class="pull-right">
+                    <button permission="editPerson" permission-properties="objectInfo" permission-action="hide"
+                            class="btn btn-default btn-xs" ng-click="saveDetails()"><i class="fa fa-lg fa-save"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body remove-margin-bottom-from-summernote">
+            <mention-summernote ng-model="objectInfo.details" params="paramsSummernote" permissions="permissions"
+                    focus="true"></mention-summernote>
+        </div>
+    </div>
+</div>

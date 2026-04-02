@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <import resource="file:${user.home}/.arkcase/acm/app-config.xml"/>
+
+    <bean id="logoutUrl" class="java.lang.String" factory-method="valueOf">
+        <constructor-arg value="logoutUrl"/>
+    </bean>
+
+    <bean id="configList" class="java.util.ArrayList">
+        <constructor-arg>
+            <list/>
+        </constructor-arg>
+    </bean>
+
+    <bean id="notificationConfig" class="com.armedia.acm.services.notification.model.NotificationConfig"/>
+
+    <bean id="emailSenderConfig" class="com.armedia.acm.email.model.EmailSenderConfig"/>
+
+    <bean id="emailReceiverConfig" class="com.armedia.acm.email.model.EmailReceiverConfig"/>
+
+    <bean id="externalAuthenticationUtils" class="com.armedia.acm.auth.ExternalAuthenticationUtils"/>
+
+    <bean id="alfrescoSyncConfig" class="com.armedia.acm.plugins.ecm.service.sync.AlfrescoSyncConfig"/>
+
+    <bean id="auditEventConfig" class="com.armedia.acm.audit.model.AuditEventConfig">
+        <property name="jsonUnmarshaller" ref="jsonUnmarshaller"/>
+    </bean>
+</beans>

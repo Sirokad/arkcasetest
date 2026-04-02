@@ -1,0 +1,12 @@
+<p class="news">
+    <div class="alert" ng-if="!feed"><p class="text-center">
+    <span translate>dashboard.widgets.news.label.insertUrl</span>
+    </div>
+</p><p><h4>
+    <a ng-href="{{feed.link}}" target="_blank"> {{feed.title}}</a>
+</h4>
+<ul>
+    <li ng-repeat="entry in feed">
+        <a ng-href="{{entry.link}}" target="_blank"> {{entry.title}} </a>
+    </li>
+</ul></p>

@@ -1,0 +1,23 @@
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="complaint-db-drops-01-drop-index-mssql" author="riste.tutureski" dbms="mssql" failOnError="false">
+        <dropIndex tableName="acm_complaint" indexName="idx_complaint_folder_id"/>
+    </changeSet>
+
+    <changeSet id="complaint-db-drops-01-drop-ecmfolder-id-column" author="dmiller">
+        <preConditions>
+            <columnExists tableName="acm_complaint" columnName="cm_complaint_ecm_folder_id"/>
+        </preConditions>
+        <dropColumn tableName="acm_complaint" columnName="cm_complaint_ecm_folder_id"/>
+    </changeSet>
+
+    <changeSet  id="complaint-db-drops-01-drop-acm_portal_info_foreign_keys" author="aleksandar.pavleski">
+        <dropForeignKeyConstraint baseTableName="acm_portal_info" constraintName="fk_user_id"/>
+        <dropForeignKeyConstraint baseTableName="acm_portal_info" constraintName="fk_pi_group_name"/>
+        <dropTable  tableName="acm_portal_info" cascadeConstraints="true"/>
+        <dropTable  tableName="acm_portal_info_id" cascadeConstraints="true"/>
+    </changeSet>
+
+</databaseChangeLog>

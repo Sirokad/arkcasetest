@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="listNotificationsAPIController" class="com.armedia.acm.services.notification.web.api.ListAllNotificationsAPIController">
+        <property name="notificationDao" ref="notificationDao"/>
+    </bean>
+
+    <bean id="getUnreadPopupNotificationsForUserAPIController"
+        class="com.armedia.acm.services.notification.web.api.GetUnreadPopupNotificationsForUserAPIController">
+        <property name="notificationDao" ref="notificationDao"/>
+        <property name="executeSolrQuery" ref="executeSolrQuery"/>
+    </bean>
+
+    <bean id="deleteNotificationByNotificationId" class="com.armedia.acm.services.notification.web.api.DeleteNotificationByIdAPIController">
+        <property name="notificationDao" ref="notificationDao"/>
+    </bean>
+
+    <bean id="saveNotification" class="com.armedia.acm.services.notification.web.api.SaveNotificationAPIController">
+        <property name="notificationDao" ref="notificationDao"/>
+        <property name="notificationEventPublisher" ref="notificationEventPublisher"/>
+        <property name="acmEmailMentionsService" ref="acmEmailMentionsService"/>
+        <property name="notificationService" ref="notificationService"/>
+        <property name="fileService" ref="ecmFileService"/>
+    </bean>
+
+    <bean id="sendEmailWithAttachmentsAPIController"
+        class="com.armedia.acm.services.notification.web.api.SendEmailWithAttachmentsAPIController">
+        <property name="notificationSenderFactory" ref="notificationSenderFactory"/>
+    </bean>
+
+    <bean id="sendEmailWithEmbeddedLinksAPIController"
+        class="com.armedia.acm.services.notification.web.api.SendEmailWithEmbeddedLinksAPIController">
+        <property name="notificationSenderFactory" ref="notificationSenderFactory"/>
+    </bean>
+    <bean id="sendEmailWithAttachmentsAndLinksAPIController"
+        class="com.armedia.acm.services.notification.web.api.SendEmailWithAttachmentsAndLinksAPIController">
+        <property name="notificationSenderFactory" ref="notificationSenderFactory"/>
+    </bean>
+</beans>

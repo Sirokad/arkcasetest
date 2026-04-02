@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="changeCaseStatusTaskName" class="java.lang.String">
+        <constructor-arg>
+            <value>Request to Change Case Status '%s'</value>
+        </constructor-arg>
+    </bean>
+
+    <bean id="changeCaseStatusWorkflowListener"
+        class="com.armedia.acm.form.changecasestatus.service.ChangeCaseStatusWorkflowListener">
+        <property name="fileWorkflowBusinessRule" ref="fileWorkflowBusinessRule"/>
+        <property name="changeCaseStatusTaskName" ref="changeCaseStatusTaskName"/>
+        <property name="taskDao" ref="acmTaskDao"/>
+    </bean>
+</beans>

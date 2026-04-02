@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="projectFactory" class="com.armedia.acm.form.project.service.ProjectFactory">
+        <property name="userDao" ref="userJpaDao"/>
+        <property name="acmParticipantDao" ref="acmParticipantDao"/>
+    </bean>
+
+    <bean id="projectService" class="com.armedia.acm.form.project.service.ProjectService" parent="frevvoFormService" scope="prototype">
+        <property name="projectFactory" ref="projectFactory"/>
+    </bean>
+
+    <bean id="projectUpdatedListener" class="com.armedia.acm.form.project.service.ProjectUpdatedListener">
+        <lookup-method name="getProjectService" bean="projectService"/>
+        <property name="caseFileFormConfig" ref="caseFileFormConfig"/>
+    </bean>
+
+</beans>

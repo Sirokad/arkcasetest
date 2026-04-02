@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="configApi" class="com.armedia.acm.services.config.web.api.ConfigApiController">
+        <property name="configService" ref="configService"/>
+    </bean>
+
+    <bean id="lookupsApi" class="com.armedia.acm.services.config.lookups.web.api.LookupsApiController">
+        <property name="lookupDao" ref="lookupDao"/>
+    </bean>
+
+    <bean id="getAnnotationTagsAPIController" class="com.armedia.acm.services.config.lookups.web.api.GetAnnotationTagsAPIController">
+        <property name="lookupDao" ref="lookupDao"/>
+    </bean>
+</beans>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="acmStateOfArkcaseService"
+          class="com.armedia.acm.plugins.stateofarkcaseplugin.service.AcmStateOfArkcaseServiceImpl">
+        <property name="errorsLogFileService" ref="errorsLogFileService"/>
+        <property name="objectMapper" ref="sourceObjectMapper"/>
+        <property name="stateOfArkcaseReportGenerator" ref="stateOfArkcaseReport"/>
+        <property name="deleteReportsOlderThanDays" value="7"/>
+    </bean>
+
+</beans>
